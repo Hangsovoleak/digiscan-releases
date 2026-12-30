@@ -1,0 +1,72 @@
+name: Windows Bug Report
+description: Report a DigiScan issue on Windows 10/11 with a sanitized bug log.
+title: "[Windows Bug]: "
+labels: ["bug", "windows"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue.
+        **Privacy reminder:** Please click **Export Bug Log** inside DigiScan and attach the downloaded `digiscan-diagnostics-*.zip` file instead of pasting raw certificate text or QR links.
+
+  - type: input
+    id: app_version
+    attributes:
+      label: DigiScan Version
+      description: Shown in the startup window banner or inside the exported diagnostics summary.
+      placeholder: "e.g., 4.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: windows_version
+    attributes:
+      label: Windows Version
+      options:
+        - Windows 11 (64-bit)
+        - Windows 10 (64-bit)
+        - Other / VM
+    validations:
+      required: true
+
+  - type: dropdown
+    id: failed_step
+    attributes:
+      label: Step That Failed
+      options:
+        - Installer / Setup
+        - Startup / Console Launch
+        - 1. Upload
+        - 2. Check QRs
+        - 3. Process (OCR)
+        - 4. Check & Verify (verify.gov.kh)
+        - 5. Certificate Status / Results
+        - 6. View & Correct Drawer
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Describe what you expected to happen and any visible error message.
+      placeholder: "Explain briefly what went wrong..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: attachment
+    attributes:
+      label: Sanitized Bug Log (drag and drop digiscan-diagnostics-*.zip here)
+      description: Click "Export Bug Log" in DigiScan's footer to generate a redacted ZIP without certificate data or URL tokens.
+      placeholder: "Drag and drop digiscan-diagnostics-*.zip here"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy_confirm
+    attributes:
+      label: Privacy Check
+      options:
+        - label: I confirmed no raw certificate text or full verify.gov.kh QR tokens are pasted in this issue.
+          required: true

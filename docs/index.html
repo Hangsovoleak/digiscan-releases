@@ -118,51 +118,6 @@
 
     .download-btn:hover { background: #cf540e; }
 
-    /* Sticky Toolbar */
-    .toolbar {
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-      padding: 10px 14px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      box-shadow: 0 3px 12px rgba(15, 40, 84, 0.08);
-    }
-
-    .lang-group {
-      display: flex;
-      gap: 6px;
-    }
-
-    .lang-btn {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      padding: 5px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.84rem;
-    }
-
-    .lang-btn:hover { border-color: var(--blue); }
-
-    .lang-btn.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-
     /* Step Cards */
     .step {
       background: var(--card);
@@ -170,7 +125,6 @@
       border-radius: 14px;
       padding: 20px;
       margin-bottom: 18px;
-      scroll-margin-top: 72px;
       box-shadow: 0 2px 8px rgba(15, 40, 84, 0.04);
       break-inside: avoid;
       page-break-inside: avoid;
@@ -266,7 +220,6 @@
       max-width: 100%;
       height: auto;
       border-radius: 6px;
-      cursor: zoom-in;
       display: block;
       margin: 0 auto;
     }
@@ -302,57 +255,6 @@
       margin-top: 6px;
     }
 
-    /* Language visibility */
-    body.only-en .km { display: none !important; }
-    body.only-km .en { display: none !important; }
-
-    /* Lightbox */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.88);
-      z-index: 999;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      cursor: zoom-out;
-    }
-
-    .lightbox.open { display: flex; }
-
-    .lightbox img {
-      max-width: 95vw;
-      max-height: 86vh;
-      border-radius: 8px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
-      background: #fff;
-    }
-
-    .lightbox-close {
-      position: fixed;
-      top: 14px;
-      right: 18px;
-      width: 38px;
-      height: 38px;
-      border: none;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      font-size: 1.5rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .lightbox-close:hover { background: rgba(255, 255, 255, 0.28); }
-
-    .lightbox-hint {
-      margin-top: 10px;
-      color: #e2e8f0;
-      font-size: 0.84rem;
-    }
-
     footer {
       text-align: center;
       font-size: 0.83rem;
@@ -375,7 +277,6 @@
       .hero { padding: 22px 16px; }
       .hero h1 { font-size: 1.42rem; }
       .step { padding: 16px 14px; }
-      .toolbar { position: static; }
     }
 
     @page {
@@ -387,7 +288,7 @@
       body { background: #fff; color: #000; }
       .container { max-width: none; padding: 0; }
       .hero { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .toolbar, .download-btn, .lightbox { display: none !important; }
+      .download-btn { display: none !important; }
       .step { box-shadow: none; border-color: #cbd5e1; margin-bottom: 12px; padding: 14px; }
       .img-box { padding: 6px; }
       .img-box img { max-height: 360px; }
@@ -408,19 +309,6 @@
         Download DigiScan_Setup_v4.0.1.exe
       </a>
     </header>
-
-    <div class="toolbar">
-      <span>
-        <span class="en">Click any screenshot to zoom in</span>
-        <span class="en km" style="border:none;padding:0;margin:0 4px;">·</span>
-        <span class="km" style="border:none;padding:0;margin:0;">ចុចលើរូបភាពដើម្បីពង្រីក</span>
-      </span>
-      <div class="lang-group" role="group" aria-label="Language filter">
-        <button type="button" class="lang-btn active" onclick="setLang('all', this)">EN + ខ្មែរ</button>
-        <button type="button" class="lang-btn" onclick="setLang('en', this)">English</button>
-        <button type="button" class="lang-btn" onclick="setLang('km', this)">ភាសាខ្មែរ</button>
-      </div>
-    </div>
 
     <!-- Step 1 -->
     <section class="step">
@@ -624,40 +512,5 @@
       <a href="https://github.com/Hangsovoleak/digiscan-releases/releases/latest" target="_blank" rel="noopener">Latest Releases</a>
     </footer>
   </div>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed screenshot" onclick="closeLightbox()">
-    <button type="button" class="lightbox-close" aria-label="Close zoom" onclick="closeLightbox()">&times;</button>
-    <img id="lightboxImg" src="" alt="Zoomed screenshot" onclick="event.stopPropagation()" />
-    <div class="lightbox-hint">Click outside or press Esc to close · ចុចខាងក្រៅ ឬ Esc ដើម្បីបិទ</div>
-  </div>
-
-  <script>
-    function setLang(mode, btn) {
-      document.body.classList.remove("only-en", "only-km");
-      if (mode === "en") document.body.classList.add("only-en");
-      if (mode === "km") document.body.classList.add("only-km");
-      document.querySelectorAll(".lang-btn").forEach(function (b) {
-        b.classList.remove("active");
-      });
-      btn.classList.add("active");
-    }
-
-    function closeLightbox() {
-      var box = document.getElementById("lightbox");
-      box.classList.remove("open");
-      document.getElementById("lightboxImg").src = "";
-    }
-
-    document.querySelectorAll(".img-box img").forEach(function (img) {
-      img.addEventListener("click", function () {
-        document.getElementById("lightboxImg").src = img.src;
-        document.getElementById("lightbox").classList.add("open");
-      });
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeLightbox();
-    });
-  </script>
 </body>
 </html>
